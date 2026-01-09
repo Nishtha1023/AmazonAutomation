@@ -1,0 +1,56 @@
+<testsuites id="" name="" tests="6" failures="0" skipped="0" errors="0" time="60.15221">
+<testsuite name="Features\TC01_search.feature.spec.js" timestamp="2026-01-09T14:35:59.812Z" hostname="Google Chrome" tests="1" failures="0" skipped="0" time="22.845" errors="0">
+<testcase name="Product search › The user searches for &quot;wireless headphones&quot; and sees results" classname="Features\TC01_search.feature.spec.js" time="22.845">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|Features-TC01_search.featu-2fd51-headphones-and-sees-results-Google-Chrome\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="Features\TC02_filter_and_sort.feature.spec.js" timestamp="2026-01-09T14:35:59.812Z" hostname="Google Chrome" tests="1" failures="0" skipped="0" time="27.388" errors="0">
+<testcase name="Filter and sort results › The user filters by brand and sorts by price ascending" classname="Features\TC02_filter_and_sort.feature.spec.js" time="27.388">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|Features-TC02_filter_and_s-c1baf-nd-sorts-by-price-ascending-Google-Chrome\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="Features\TC03_product_details.feature.spec.js" timestamp="2026-01-09T14:35:59.812Z" hostname="Google Chrome" tests="1" failures="0" skipped="0" time="24.592" errors="0">
+<testcase name="Product details validation › The user opens the first search result and verifies details" classname="Features\TC03_product_details.feature.spec.js" time="24.592">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|Features-TC03_product_deta-01d19-result-and-verifies-details-Google-Chrome\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="Features\TC04_add_to_cart.feature.spec.js" timestamp="2026-01-09T14:35:59.812Z" hostname="Google Chrome" tests="1" failures="0" skipped="0" time="26.668" errors="0">
+<testcase name="Add to cart › The user adds a product to the cart from the product details page" classname="Features\TC04_add_to_cart.feature.spec.js" time="26.668">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|Features-TC04_add_to_cart.-f139e-om-the-product-details-page-Google-Chrome\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="Features\TC05_cart_update_and_remove.feature.spec.js" timestamp="2026-01-09T14:35:59.812Z" hostname="Google Chrome" tests="1" failures="0" skipped="0" time="28.72" errors="0">
+<testcase name="Cart update and remove › The user updates quantity and removes item from the cart" classname="Features\TC05_cart_update_and_remove.feature.spec.js" time="28.72">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|Features-TC05_cart_update_-9d6a1--removes-item-from-the-cart-Google-Chrome\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="Features\TC06_checkout_signin_redirect.feature.spec.js" timestamp="2026-01-09T14:35:59.812Z" hostname="Google Chrome" tests="1" failures="0" skipped="0" time="27.738" errors="0">
+<testcase name="Checkout sign-in redirect › The user proceeds to checkout and sees the sign-in page" classname="Features\TC06_checkout_signin_redirect.feature.spec.js" time="27.738">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|Features-TC06_checkout_sig-41d3b-t-and-sees-the-sign-in-page-Google-Chrome\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>
