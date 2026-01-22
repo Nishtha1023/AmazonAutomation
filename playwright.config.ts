@@ -31,6 +31,7 @@ export default defineConfig({
     video: "retain-on-failure",
     headless: false,
     screenshot: "on",
+    
   },
   projects: [
     {

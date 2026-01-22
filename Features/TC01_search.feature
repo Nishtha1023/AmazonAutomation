@@ -7,7 +7,11 @@ Feature: Product search
   Background:
     Given The user is on the Amazon home page
 
-  Scenario: The user searches for "wireless headphones" and sees results
-    When The user searches for "wireless headphones"
+  Scenario Outline: The user searches for "<product>" and sees results
+    When The user searches for "<product>"
     Then The user should see at least 1 search result
-    And The page title should contain "wireless headphones"
+    And The page title should contain "<product>"
+
+  Examples:
+    | product                |
+    | wireless headphones |

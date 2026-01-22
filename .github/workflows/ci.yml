@@ -1,0 +1,53 @@
+
+name: Playwright Tests
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch: # optional manual trigger
+
+jobs:
+  test:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: 'npm'              # speeds up installs
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Installs browsers AND required OS libraries on Ubuntu runners
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps  # per Playwright CI guide
+
+      - name: Build Playwright tests
+        run: npx bddgen
+
+      # Start a virtual display so headed mode works on Linux CI
+      - name: Start Xvfb (virtual display)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb
+          /usr/bin/Xvfb :99 -screen 0 1920x1080x24 > /dev/null 2>&1 &
+          echo "DISPLAY=:99" >> $GITHUB_ENV
+
+      # Run headed (you can omit --headed if headless=false in your config)
+      - name: Run Playwright tests (headed)
+        run: npx playwright test --headed
+
+      - name: Upload Playwright report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 30
+ 

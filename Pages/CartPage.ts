@@ -1,28 +1,30 @@
-import { Page, expect } from '@playwright/test';;
+import { Page, expect, Locator } from '@playwright/test';
+import { CommonPage } from './CommonPage';
 
-export class CartPage  {
+export class CartPage {
   readonly page: Page;
-  readonly activeCart 
-  readonly qtyIncrease
-  readonly quantity
-  readonly deleteBtn 
-  readonly emptyBanner 
-  readonly lineItems 
-  readonly proceedToCheckoutBtn
-  readonly cartCount;
+  readonly commonPage: CommonPage;
+
+  readonly activeCart: Locator;
+  readonly qtyIncrease: Locator;
+  readonly quantity: Locator;
+  readonly deleteBtn: Locator;
+  readonly emptyBanner: Locator;
+  readonly lineItems: Locator;
+  readonly proceedToCheckoutBtn: Locator;
 
   constructor(page: Page) {
     this.page = page;
-    this.activeCart = this.page.locator(`#sc-active-cart`);
+    this.commonPage = new CommonPage(page);
 
-    this.qtyIncrease = this.page.locator(`xpath=//*[@data-action="a-stepper-increment"]`).first();
-    this.deleteBtn = this.page.locator(`xpath=//input[@data-action="delete-active"]`).first();
-    this.quantity=this.page.locator(`xpath=//span[@data-a-selector="inner-value"]`);
-    this.cartCount = this.page.locator(`xpath=//span[@id="nav-cart-count"]`);
-    this.emptyBanner = this.page.locator(`div.sc-empty-cart`);
-    this.lineItems = this.page.locator(`div.sc-list-item-content`);
-    this.proceedToCheckoutBtn = this.page.locator(`#sc-buy-box-ptc-button`).first();
-  } 
+    this.activeCart = this.page.locator('#sc-active-cart');
+    this.qtyIncrease = this.page.locator('xpath=//*[@data-action="a-stepper-increment"]').first();
+    this.deleteBtn = this.page.locator('xpath=//input[@data-action="delete-active"]').first();
+    this.quantity = this.page.locator('xpath=//span[@data-a-selector="inner-value"]');
+    this.emptyBanner = this.page.locator('div.sc-empty-cart');
+    this.lineItems = this.page.locator('div.sc-list-item-content');
+    this.proceedToCheckoutBtn = this.page.locator('#sc-buy-box-ptc-button').first();
+  }
 
   async waitForCart() {
     await expect(this.activeCart).toBeVisible();
@@ -31,9 +33,6 @@ export class CartPage  {
   async changeQuantity() {
     await this.qtyIncrease.click();
     await this.page.waitForTimeout(5000);
-
-   // await this.qtyIncrease.selectOption(String(qty));
- //   await expect.poll(async () => await this.qtyIncrease.innerText(), { timeout: 10000 }).toBe(String(qty));
   }
 
   async getQuantity(): Promise<number> {
@@ -68,5 +67,4 @@ export class CartPage  {
     await expect(this.proceedToCheckoutBtn).toBeEnabled();
     await this.proceedToCheckoutBtn.click();
   }
-
 }

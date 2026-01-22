@@ -7,10 +7,14 @@ Feature: Checkout sign-in redirect
   Background:
     Given The user is on the Amazon home page
 
-  Scenario: The user proceeds to checkout and sees the sign-in page
-    When The user searches for "pen"
-    And The user opens the first search result
+  Scenario Outline: The user proceeds to checkout and sees the sign-in page for "<product>"
+    When The user searches for "<product>"
+    And The user opens the search result at index "<index>"
     And The user adds the item to the cart
     And The user goes to the cart
     And The user proceeds to checkout
     Then The user should see the Amazon Sign In page
+
+  Examples:
+    | product | index |
+    | pen  | 1     |

@@ -1,0 +1,34 @@
+
+{
+  "TC01_search": [
+    { "term": "wireless headphones" },
+    { "term": "bluetooth speaker" },
+    { "term": "gaming keyboard" },
+    { "term": "laptop stand" }
+  ],
+  "TC02_filter_and_sort": [
+    { "term": "laptop", "brand": "HP", "sort": "Price: Low to High", "expectedTitle": "HP" },
+    { "term": "laptop", "brand": "Dell", "sort": "Price: High to Low", "expectedTitle": "Dell" },
+    { "term": "monitor", "brand": "Samsung", "sort": "Price: Low to High", "expectedTitle": "Samsung" }
+  ],
+  "TC03_product_details": [
+    { "term": "gaming mouse" },
+    { "term": "mechanical keyboard" },
+    { "term": "usb c hub" }
+  ],
+  "TC04_add_to_cart": [
+    { "term": "toothbrush", "count": 1 },
+    { "term": "earbuds", "count": 1 },
+    { "term": "phone case", "count": 1 }
+  ],
+  "TC05_cart_update_and_remove": [
+    { "term": "notebook", "finalCount": 0 },
+    { "term": "stapler", "finalCount": 0 },
+    { "term": "pen set", "finalCount": 0 }
+  ],
+  "TC06_checkout_signin_redirect": [
+    { "term": "pen" },
+    { "term": "notebook" },
+    { "term": "charger" }
+  ]
+}

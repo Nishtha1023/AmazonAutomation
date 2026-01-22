@@ -1,4 +1,3 @@
-
 @AddtoCart
 Feature: Add to cart
   As a shopper
@@ -8,8 +7,13 @@ Feature: Add to cart
   Background:
     Given The user is on the Amazon home page
 
-  Scenario: The user adds a product to the cart from the product details page
-    When The user searches for "toothbrush"
-    And The user opens the first search result
+  Scenario Outline: The user adds a product to the cart from the search result at index "<index>"
+    When The user searches for "<product>"
+    And The user opens the search result at index "<index>"
     And The user adds the item to the cart
-    Then The cart count should increase by 1
+    Then The cart count should increase by <count>
+
+  Examples:
+    | product       | index | count |
+    | toothbrush | 1     | 1     |
+

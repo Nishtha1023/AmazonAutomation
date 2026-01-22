@@ -7,11 +7,15 @@ test.describe('Product details validation', () => {
     await Given('The user is on the Amazon home page', null, { pages }); 
   });
   
-  test('The user opens the first search result and verifies details', { tag: ['@ProductDetails'] }, async ({ When, Then, And, pages }) => { 
-    await When('The user searches for "gaming mouse"', null, { pages }); 
-    await And('The user opens the first search result', null, { pages }); 
-    await Then('The product title should be visible', null, { pages }); 
-    await And('The price should be visible', null, { pages }); 
+  test.describe('The user opens the search result at index "<index>" for "<product>"', () => {
+
+    test('The user opens the search result at index "1" for "gaming mouse"', { tag: ['@ProductDetails'] }, async ({ When, Then, And, pages }) => { 
+      await When('The user searches for "gaming mouse"', null, { pages }); 
+      await And('The user opens the search result at index "1"', null, { pages }); 
+      await Then('The product title should be visible', null, { pages }); 
+      await And('The price should be visible', null, { pages }); 
+    });
+
   });
 
 });
@@ -25,5 +29,5 @@ test.use({
 });
 
 const bddFileData = [ // bdd-data-start
-  {"pwTestLine":10,"pickleLine":11,"tags":["@ProductDetails"],"steps":[{"pwStepLine":7,"gherkinStepLine":9,"keywordType":"Context","textWithKeyword":"Given The user is on the Amazon home page","isBg":true,"stepMatchArguments":[]},{"pwStepLine":11,"gherkinStepLine":12,"keywordType":"Action","textWithKeyword":"When The user searches for \"gaming mouse\"","stepMatchArguments":[{"group":{"start":22,"value":"\"gaming mouse\"","children":[{"start":23,"value":"gaming mouse","children":[{"children":[]}]},{"children":[{"children":[]}]}]},"parameterTypeName":"string"}]},{"pwStepLine":12,"gherkinStepLine":13,"keywordType":"Action","textWithKeyword":"And The user opens the first search result","stepMatchArguments":[]},{"pwStepLine":13,"gherkinStepLine":14,"keywordType":"Outcome","textWithKeyword":"Then The product title should be visible","stepMatchArguments":[]},{"pwStepLine":14,"gherkinStepLine":15,"keywordType":"Outcome","textWithKeyword":"And The price should be visible","stepMatchArguments":[]}]},
+  {"pwTestLine":12,"pickleLine":19,"tags":["@ProductDetails"],"steps":[{"pwStepLine":7,"gherkinStepLine":8,"keywordType":"Context","textWithKeyword":"Given The user is on the Amazon home page","isBg":true,"stepMatchArguments":[]},{"pwStepLine":13,"gherkinStepLine":11,"keywordType":"Action","textWithKeyword":"When The user searches for \"gaming mouse\"","stepMatchArguments":[{"group":{"start":22,"value":"\"gaming mouse\"","children":[{"start":23,"value":"gaming mouse","children":[{"children":[]}]},{"children":[{"children":[]}]}]},"parameterTypeName":"string"}]},{"pwStepLine":14,"gherkinStepLine":12,"keywordType":"Action","textWithKeyword":"And The user opens the search result at index \"1\"","stepMatchArguments":[{"group":{"start":42,"value":"\"1\"","children":[{"start":43,"value":"1","children":[{"children":[]}]},{"children":[{"children":[]}]}]},"parameterTypeName":"string"}]},{"pwStepLine":15,"gherkinStepLine":13,"keywordType":"Outcome","textWithKeyword":"Then The product title should be visible","stepMatchArguments":[]},{"pwStepLine":16,"gherkinStepLine":14,"keywordType":"Outcome","textWithKeyword":"And The price should be visible","stepMatchArguments":[]}]},
 ]; // bdd-data-end
